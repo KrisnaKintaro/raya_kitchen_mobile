@@ -13,3 +13,4 @@
 .externalNativeBuild
 .cxx
 local.properties
+app/src/main/java/kelompok/satu/raya_kitchen_mobile/utils/Constant.kt

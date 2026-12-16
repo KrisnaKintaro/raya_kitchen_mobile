@@ -13,23 +13,22 @@ class SessionManager(context: Context) {
         private const val KEY_TOKEN = "AuthToken"
         private const val KEY_NAME = "UserName"
         private const val KEY_WA = "UserWa"
+        private const val KEY_ROLE = "UserRole"
     }
 
-    // Fungsi buat nyimpen data login setelah OTP bener / Login sukses
-    fun createLoginSession(token: String, name: String, wa: String) {
+    fun createLoginSession(token: String, name: String, wa: String, role: String = "pelanggan") {
         editor.putBoolean(IS_LOGIN, true)
         editor.putString(KEY_TOKEN, token)
         editor.putString(KEY_NAME, name)
         editor.putString(KEY_WA, wa)
-        editor.apply() // Simpan secara asynchronous
+        editor.putString(KEY_ROLE, role)
+        editor.apply()
     }
 
-    // Ambil Token API (Dipakai buat header Authorization kalau mau nembak API lain)
     fun getToken(): String? {
         return prefs.getString(KEY_TOKEN, null)
     }
 
-    // Cek apakah user sudah login atau belum
     fun isLoggedIn(): Boolean {
         return prefs.getBoolean(IS_LOGIN, false)
     }
@@ -37,11 +36,15 @@ class SessionManager(context: Context) {
     fun getUserName(): String {
         return prefs.getString(KEY_NAME, "User") ?: "User"
     }
+
     fun getUserWa(): String {
         return prefs.getString(KEY_WA, "") ?: ""
     }
 
-    // Fungsi Logout (Hapus semua session)
+    fun getRole(): String {
+        return prefs.getString(KEY_ROLE, "pelanggan") ?: "pelanggan"
+    }
+
     fun clearSession() {
         editor.clear()
         editor.apply()
