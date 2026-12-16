@@ -1,6 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- Baris 1: No Order & Badge Status Prioritas -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvOrderId"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="#RK-20261216-3799"
+                android:textColor="#6B21A8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="#FEE2E2"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="🔥 ANTAR HARI INI"
+                android:textColor="#DC2626"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Baris 2: Jadwal Jam Pengantaran -->
+        <TextView
+            android:id="@+id/tvJadwalDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="🕒 Jadwal Antar: 2026-12-16 • Pukul 15:00 WIB"
+            android:textColor="#374151"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Baris 3: Penerima & Alamat -->
+        <TextView
+            android:id="@+id/tvRecipient"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="👤 Rayhan (087765654330)"
+            android:textColor="#111827"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="📍 Jalan Tugu, Sukun, Kota Malang"
+            android:textColor="#4B5563"
+            android:textSize="13sp" />
+
+        <!-- Baris 4: Rincian Produk Roti yang Dibawa -->
+        <TextView
+            android:id="@+id/tvItemsDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#F9FAFB"
+            android:padding="8dp"
+            android:text="📦 Muatan (2 Item): Roti Sobek Cokelat (2x)"
+            android:textColor="#374151"
+            android:textSize="12sp" />
+
+        <!-- Baris 5: Status Pembayaran / Tagihan COD -->
+        <TextView
+            android:id="@+id/tvTagihanBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#ECFDF5"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:text="✅ LUNAS (Tidak ada tagihan COD)"
+            android:textColor="#065F46"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Info Resi (Khusus Ekspedisi) -->
+        <TextView
+            android:id="@+id/tvResiInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Resi: Belum diinput"
+            android:textColor="#B45309"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Tombol Aksi -->
+        <Button
+            android:id="@+id/btnPrimaryAction"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#7E22CE"
+            android:text="🧭 Mulai Antar &amp; Buka Rute"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
